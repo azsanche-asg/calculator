@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expression Calculator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Expression Calculator</h1>
+      <p class="tagline">Evaluate complex formulas, save them, and reuse them later.</p>
+    </header>
+
+    <main>
+      <section class="calculator">
+        <label for="expression">Expression</label>
+        <textarea id="expression" placeholder="Enter a mathematical expression, e.g. (3 + 5) * (2 - 1 / 5)" rows="4"></textarea>
+
+        <div class="controls">
+          <div class="label-input">
+            <label for="label">Label (optional)</label>
+            <input id="label" type="text" placeholder="e.g. Monthly budget" />
+          </div>
+          <button id="evaluate">Evaluate &amp; Save</button>
+        </div>
+
+        <div class="result" aria-live="polite">
+          <span class="result-label">Result:</span>
+          <span id="result">—</span>
+        </div>
+        <p id="error" class="error" role="alert" hidden></p>
+      </section>
+
+      <section class="history" aria-live="polite">
+        <div class="history-header">
+          <h2>Saved expressions</h2>
+          <button id="clear-history" class="secondary">Clear history</button>
+        </div>
+        <p id="empty-history" class="empty">No expressions saved yet. Evaluate something to get started!</p>
+        <ul id="history-list"></ul>
+      </section>
+    </main>
+  </div>
+
+  <template id="history-item-template">
+    <li class="history-item">
+      <div class="history-content">
+        <h3 class="history-label"></h3>
+        <p class="history-expression"></p>
+        <p class="history-result"></p>
+      </div>
+      <div class="history-actions">
+        <button class="load">Reuse</button>
+        <button class="rename secondary">Rename</button>
+        <button class="delete danger">Delete</button>
+      </div>
+    </li>
+  </template>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>
